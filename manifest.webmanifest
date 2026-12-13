@@ -1,11 +1,11 @@
 {
- "name": "مكتبة الفيديو",
- "short_name": "فيديوهاتي",
+ "name": "Video Library",
+ "short_name": "Video Library",
  "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#101a33",
+ "background_color": "#000000",
  "theme_color": "#101a33",
  "icons": [
   {
