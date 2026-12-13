@@ -186,6 +186,13 @@ dialog .fld{font-size:16px}
 .nv.shut{display:none}
 .brand .lg{margin-inline-start:auto;color:#fff;min-height:32px}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101a33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="فيديوهاتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 </head>
 <body>
 <div class="app">
@@ -516,5 +523,6 @@ const paint=()=>{const c=shut.has(key);b.setAttribute('aria-expanded',!c);b.setA
 b.onclick=e=>{e.stopPropagation();shut.has(key)?shut.delete(key):shut.add(key);write('vlib-shut',[...shut]);paint()};paint()})}
 new MutationObserver(decorate).observe(list,{childList:true});decorate();})();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
