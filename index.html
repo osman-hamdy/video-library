@@ -174,15 +174,26 @@ main{padding-bottom:40px}
 dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:88vh;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 dialog .fld{font-size:16px}
 }
+
+/* collapsible categories */
+#sideX,#fold,.tg{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:9px;background:var(--raise);color:#fff;flex:none}
+#fold{margin-inline-start:auto;margin-inline-end:6px}
+#fold svg,.tg svg{transition:transform .2s}
+.folded #fold svg,.tg[aria-expanded=false] svg{transform:rotate(-90deg)}
+[dir=rtl] .folded #fold svg,[dir=rtl] .tg[aria-expanded=false] svg{transform:rotate(90deg)}
+.folded #cats{visibility:hidden}
+.tg{background:transparent}.tg:hover,#sideX:hover,#fold:hover{background:rgba(255,255,255,.18)}
+.nv.shut{display:none}
+.brand .lg{margin-inline-start:auto;color:#fff;min-height:32px}
 </style>
 </head>
 <body>
 <div class="app">
 <aside>
-  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div><div><b>Video Library</b><small id="stat"></small></div><button class="ib lg" id="lg" aria-label="Language" title="Language"></button></div>
-  <div class="sh"><span>Categories</span><button id="nc" title="New category" aria-label="New category"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div><div><b>Video Library</b><small id="stat"></small></div><button class="ib lg" id="lg" aria-label="Language" title="Language"></button><button id="sideX" aria-label="Hide categories" title="Hide categories"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sh"><span>Categories</span><button id="fold" aria-label="Collapse list" title="Collapse list" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button id="nc" title="New category" aria-label="New category"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
   <nav id="cats" aria-label="Categories"></nav>
-  <button class="ib" id="sug">✨ Suggested categories</button>
+  <button class="ib" id="sug"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15v5M16.5 17.5h5"/></svg>Suggested categories</button>
   <div class="sf">
     <button class="ib" id="exp" title="Save a backup"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
     <button class="ib" id="imp" title="Merge a saved backup"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg>Import</button>
@@ -213,7 +224,7 @@ dialog .fld{font-size:16px}
 <script>
 const KEY='vlib-v2',OLD='yt-links-v1',$=s=>document.querySelector(s),ID=/^[\w-]{11}$/;
 const COLORS=['#7c8cff','#4cc9b0','#f2b35a','#ee7fa8','#b48cf2','#7bd389','#f27d7d','#5cb8f0','#f2965a','#8c97ad'],LEG=['#6366f1','#14b8a6','#f59e0b','#ec4899','#a855f7','#22c55e','#ef4444','#0ea5e9','#f97316',COLORS[9]];
-const AR={"Video Library": "مكتبة الفيديو", "Categories": "الأقسام", "New category": "قسم جديد", "Save a backup": "حفظ نسخة احتياطية", "Export": "تصدير", "Merge a saved backup": "دمج نسخة محفوظة", "Import": "استيراد", "Toggle theme": "تبديل المظهر", "Language": "اللغة", "Paste a YouTube link here": "الصق رابط فيديو يوتيوب هنا", "Video link": "رابط الفيديو", "Save": "حفظ", "Title (fetched automatically if left empty)": "العنوان (يُجلب تلقائيًا إن تُرك فارغًا)", "Title": "العنوان", "Category": "القسم", "Search titles and notes": "ابحث في العناوين والملاحظات", "Search": "بحث", "Sort": "الترتيب", "Newest first": "الأحدث أولًا", "Oldest first": "الأقدم أولًا", "By title": "حسب العنوان", "Grid view": "عرض شبكي", "List view": "عرض قائمة", "Category name": "اسم القسم", "e.g. Coding, Cooking, Design": "مثال: برمجة، طبخ، تصميم", "Color": "اللون", "Cancel": "إلغاء", "Delete category": "حذف القسم", "Edit category": "تعديل القسم", "Confirm delete": "تأكيد الحذف", "Could not save in this browser. Export a backup.": "تعذّر الحفظ في المتصفح، صدّر نسخة احتياطية", "Ready to save": "جاهز للحفظ", "Already in your library": "محفوظ من قبل في مكتبتك", "Uncategorized": "بدون قسم", "Paste a valid YouTube link first": "الصق رابط يوتيوب صالحًا أولًا", "This video is already saved": "هذا الفيديو محفوظ من قبل", "Saved": "تم الحفظ", "Could not fetch the title. Click the card title to type it.": "تعذّر جلب العنوان، اضغط على عنوان الكارت واكتبه", "Added today": "أضيف اليوم", "Added yesterday": "أضيف أمس", "Added {n} days ago": "أضيف منذ {n} يوم", "All videos": "كل الفيديوهات", "Save your first video": "ابدأ بحفظ أول فيديو", "No videos here yet": "لا توجد فيديوهات هنا بعد", "watched": "شوهد منها", "All": "الكل", "Favorites": "المفضلة", "Unwatched": "لم تُشاهد", "Watched": "شوهدت", "No results": "لا توجد نتائج", "Try another word or change the filter.": "جرّب كلمة أخرى أو غيّر التصنيف.", "Your library is empty": "مكتبتك فارغة", "Create a category from the sidebar, then paste your first link above.": "أنشئ قسمًا من القائمة الجانبية، ثم الصق أول رابط في الأعلى.", "Open video": "فتح الفيديو", "Favorite": "مفضلة", "Click to edit": "اضغط للتعديل", "Add a note…": "أضف ملاحظة…", "Delete": "حذف", "Copy": "نسخ", "YouTube video": "فيديو يوتيوب", "Mark as watched": "تعيين كمشاهَد", "Link copied": "تم نسخ الرابط", "Could not copy": "تعذّر النسخ", "Deleted": "تم الحذف", "Undo": "تراجع", "A category with this name already exists": "يوجد قسم بهذا الاسم", "Category deleted. Its videos moved to Uncategorized.": "تم حذف القسم، وانتقلت فيديوهاته إلى «بدون قسم»", "Backup downloaded": "تم تنزيل النسخة الاحتياطية", "Added": "تمت إضافة", "Invalid file": "الملف غير صالح", "video": "فيديو", "videos": "فيديو", "category": "قسم", "categories": "أقسام", "new video": "فيديو جديد", "new videos": "فيديو جديد"};
+const AR={"Hide categories":"إخفاء الأقسام","Collapse list":"طي القائمة","Video Library": "مكتبة الفيديو", "Categories": "الأقسام", "New category": "قسم جديد", "Save a backup": "حفظ نسخة احتياطية", "Export": "تصدير", "Merge a saved backup": "دمج نسخة محفوظة", "Import": "استيراد", "Toggle theme": "تبديل المظهر", "Language": "اللغة", "Paste a YouTube link here": "الصق رابط فيديو يوتيوب هنا", "Video link": "رابط الفيديو", "Save": "حفظ", "Title (fetched automatically if left empty)": "العنوان (يُجلب تلقائيًا إن تُرك فارغًا)", "Title": "العنوان", "Category": "القسم", "Search titles and notes": "ابحث في العناوين والملاحظات", "Search": "بحث", "Sort": "الترتيب", "Newest first": "الأحدث أولًا", "Oldest first": "الأقدم أولًا", "By title": "حسب العنوان", "Grid view": "عرض شبكي", "List view": "عرض قائمة", "Category name": "اسم القسم", "e.g. Coding, Cooking, Design": "مثال: برمجة، طبخ، تصميم", "Color": "اللون", "Cancel": "إلغاء", "Delete category": "حذف القسم", "Edit category": "تعديل القسم", "Confirm delete": "تأكيد الحذف", "Could not save in this browser. Export a backup.": "تعذّر الحفظ في المتصفح، صدّر نسخة احتياطية", "Ready to save": "جاهز للحفظ", "Already in your library": "محفوظ من قبل في مكتبتك", "Uncategorized": "بدون قسم", "Paste a valid YouTube link first": "الصق رابط يوتيوب صالحًا أولًا", "This video is already saved": "هذا الفيديو محفوظ من قبل", "Saved": "تم الحفظ", "Could not fetch the title. Click the card title to type it.": "تعذّر جلب العنوان، اضغط على عنوان الكارت واكتبه", "Added today": "أضيف اليوم", "Added yesterday": "أضيف أمس", "Added {n} days ago": "أضيف منذ {n} يوم", "All videos": "كل الفيديوهات", "Save your first video": "ابدأ بحفظ أول فيديو", "No videos here yet": "لا توجد فيديوهات هنا بعد", "watched": "شوهد منها", "All": "الكل", "Favorites": "المفضلة", "Unwatched": "لم تُشاهد", "Watched": "شوهدت", "No results": "لا توجد نتائج", "Try another word or change the filter.": "جرّب كلمة أخرى أو غيّر التصنيف.", "Your library is empty": "مكتبتك فارغة", "Create a category from the sidebar, then paste your first link above.": "أنشئ قسمًا من القائمة الجانبية، ثم الصق أول رابط في الأعلى.", "Open video": "فتح الفيديو", "Favorite": "مفضلة", "Click to edit": "اضغط للتعديل", "Add a note…": "أضف ملاحظة…", "Delete": "حذف", "Copy": "نسخ", "YouTube video": "فيديو يوتيوب", "Mark as watched": "تعيين كمشاهَد", "Link copied": "تم نسخ الرابط", "Could not copy": "تعذّر النسخ", "Deleted": "تم الحذف", "Undo": "تراجع", "A category with this name already exists": "يوجد قسم بهذا الاسم", "Category deleted. Its videos moved to Uncategorized.": "تم حذف القسم، وانتقلت فيديوهاته إلى «بدون قسم»", "Backup downloaded": "تم تنزيل النسخة الاحتياطية", "Added": "تمت إضافة", "Invalid file": "الملف غير صالح", "video": "فيديو", "videos": "فيديو", "category": "قسم", "categories": "أقسام", "new video": "فيديو جديد", "new videos": "فيديو جديد"};
 Object.assign(AR,{"Inside category":"داخل قسم","None (main category)":"بدون (قسم رئيسي)","Add subcategory":"إضافة قسم فرعي","Suggested categories":"أقسام مقترحة","Add selected":"إضافة المختار","Icon":"الأيقونة"});
 const IC={star:'<path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',play:'<path d="M8 5v14l11-7z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`,SEP=()=>D.ui.lang==='ar'?'، ':', ',LOC=()=>D.ui.lang==='ar'?'ar-EG':'en-US',nf=n=>n.toLocaleString(LOC()),pl=(n,w,p)=>nf(n)+' '+tr(n===1?w:p||w+'s'),tr=k=>D.ui.lang==='ar'&&AR[k]||k,uid=()=>Math.random().toString(36).slice(2,9);
@@ -489,6 +500,21 @@ b.addEventListener('click',()=>{if(m.matches)body.classList.toggle('side-open');
 const close=()=>{body.classList.remove('side-open');sync()};
 document.addEventListener('click',e=>{if(!body.classList.contains('side-open'))return;const t=e.target;if(t.closest('#side,dialog,#toast'))return;if(!t.closest('aside')){e.preventDefault();e.stopPropagation();close()}else if(t.closest('.nb'))close()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
+</script>
+<script>
+(()=>{const $=s=>document.querySelector(s),list=$('#cats'),fold=$('#fold');
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+$('#sideX').onclick=()=>$('#side').click();
+const setFold=v=>{$('aside').classList.toggle('folded',v);fold.setAttribute('aria-expanded',!v)};
+setFold(!!read('vlib-fold'));fold.onclick=()=>{const v=!$('aside').classList.contains('folded');setFold(v);write('vlib-fold',v)};
+const shut=new Set(read('vlib-shut')||[]);
+function decorate(){const rows=[...list.children];rows.forEach((row,n)=>{if(row.classList.contains('kid'))return;
+const kids=[];for(let i=n+1;i<rows.length&&rows[i].classList.contains('kid');i++)kids.push(rows[i]);if(!kids.length)return;
+const key=row.querySelector('.n').textContent;let b=row.querySelector('.tg');
+if(!b){b=document.createElement('button');b.className='tg';b.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';row.append(b)}
+const paint=()=>{const c=shut.has(key);b.setAttribute('aria-expanded',!c);b.setAttribute('aria-label',key);kids.forEach(k=>k.classList.toggle('shut',c&&!k.querySelector('.nb[aria-pressed=true]')))};
+b.onclick=e=>{e.stopPropagation();shut.has(key)?shut.delete(key):shut.add(key);write('vlib-shut',[...shut]);paint()};paint()})}
+new MutationObserver(decorate).observe(list,{childList:true});decorate();})();
 </script>
 </body>
 </html>
